@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+node_modules/
+*.backup
+*.bak
+.DS_Store
+visa-local-export*.json
+visa-private-backups/
+*.log

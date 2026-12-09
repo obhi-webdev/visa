@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visa Request Workspace - Demo</title>
+    <link rel="stylesheet" href="style.css" />
+    
+  <link rel="stylesheet" href="login.css?v=1796756379">
+
+<script src="/login.js" defer></script>
+</head>
+  <body class="workspace-locked">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-icon">VW</span>
+          <span>Visa Management System</span>
+        </div>
+
+        <div class="account">
+          <span>ADMINISTRATOR</span>
+          <span class="avatar">AD</span>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="navigation">
+        <div class="nav-inner">
+          <button data-page="home">Home page</button>
+
+          <button data-page="submission">
+            Submission of request / Update request
+          </button>
+
+          <button data-page="requests" class="active">My requests</button>
+
+          <button data-page="delivery">eDelivery</button>
+
+          <span class="language">ENG 🌐</span>
+        </div>
+      </nav>
+    </header>
+
+    <div class="demo-notice">
+      Independent Visa Management System — Not an official government portal. Sample records only.
+    </div>
+
+    <main class="main">
+      <!-- Home Page -->
+      <section id="home" class="page" hidden>
+        <h1>Visa request workspace</h1>
+
+        <div class="simple-panel">
+          <p>Manage sample requests and local drafts.</p>
+
+          <button class="primary" data-go="requests">View my requests</button>
+        </div>
+      </section>
+
+      <!-- Submission Page -->
+      <section id="submission" class="page" hidden>
+        <h1>Submission of request / Update request</h1>
+
+        <form id="request-form" class="request-form">
+          <h2>New Visa D Application — Demo</h2>
+
+          <label>
+            Company Name
+            <input type="text" name="company" required />
+          </label>
+
+          <label>
+            Registration number
+            <input type="text" name="registration" required />
+          </label>
+
+          <label>
+            TIN
+            <input type="text" name="tin" required />
+          </label>
+
+          <label>
+            Applicant Name (fictional)
+            <input type="text" name="applicant" required />
+          </label>
+
+          <label class="wide">
+            Request basis
+
+            <select name="basis">
+              <option>
+                Employment on the grounds of an employment contract or another
+                contract exercising workplace rights
+              </option>
+
+              <option>Other (demo)</option>
+            </select>
+          </label>
+
+          <div class="wide">
+            <button class="primary" type="submit">Save local draft</button>
+
+            <button class="secondary" type="button" data-go="requests">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- My Requests Page -->
+      <section id="requests" class="page">
+        <h1>List of requests sent to date</h1>
+
+        <div id="request-list"></div>
+
+        <p id="storage-message" class="storage-message"></p>
+      </section>
+
+      <!-- eDelivery Page -->
+      <section id="delivery" class="page" hidden>
+        <h1>eDelivery</h1>
+
+        <div class="simple-panel">
+          No electronic deliveries. This is a demonstration.
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-bar">
+        <div class="footer-inner">
+          <button id="top-button">Top of the page ↑</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="brand-icon">VW</span>
+
+        <div>
+          <strong>Visa Management System</strong>
+          <small>Independent UI demonstration</small>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
