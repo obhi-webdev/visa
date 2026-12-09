@@ -427,6 +427,9 @@ const frontendFiles = {
 
     require("./company-routes")(app, requireAdmin);
 
+    // CLIENT PORTAL V1
+    require("./client-routes")(app);
+
 
     // PASSWORD MANAGEMENT V1
 
