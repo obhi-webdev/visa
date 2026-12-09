@@ -12,9 +12,9 @@
     screen.innerHTML = `
         <div class="auth-card">
 
-            <div class="auth-logo">VW</div>
+            <div class="auth-logo">CC</div>
 
-            <h1>Visa Management System</h1>
+            <h1>Computer Corner</h1>
 
             <p class="auth-subtitle">
                 Administrator Login
@@ -63,7 +63,7 @@
             </form>
 
             <p class="auth-footer">
-                Independent Visa Management System.
+                Computer Corner — Independent Visa Management System.
                 Not an official government portal.
             </p>
 
