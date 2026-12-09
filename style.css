@@ -1924,3 +1924,288 @@ body {
 
 }
 
+
+
+/* REFERENCE REQUEST DESIGN V2 */
+
+.main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 18px 42px;
+}
+
+.main h1 {
+    font-size: clamp(28px, 4vw, 56px);
+    line-height: 1.2;
+    text-align: center;
+    margin: 28px 0 44px;
+    color: #263a5b;
+}
+
+.reference-company-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 34px;
+    row-gap: 16px;
+    padding: 16px 12px 18px;
+    border-top: 1px solid #c8c8c8;
+    border-bottom: 1px solid #c8c8c8;
+    margin: 0;
+}
+
+.reference-company-panel > .field {
+    min-width: 0;
+}
+
+.reference-company-panel .field:nth-child(-n+3) .value {
+    width: 100%;
+    max-width: 300px;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+    border: 1px solid #b9b9b9;
+    background: #fff;
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.action-field {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.action-field .field-label {
+    margin-bottom: 8px;
+}
+
+.start-button {
+    min-width: 105px;
+    min-height: 46px;
+    padding: 10px 18px;
+    border-radius: 8px;
+}
+
+.company-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -2px;
+}
+
+.reference-summary {
+    display: grid;
+    grid-template-columns:
+        minmax(0, .8fr)
+        minmax(0, 1.45fr)
+        minmax(0, .95fr)
+        minmax(0, 1fr)
+        minmax(0, 1.1fr)
+        106px;
+    gap: 18px;
+    align-items: start;
+    padding: 16px 12px;
+    border-bottom: 1px solid #c8c8c8;
+}
+
+.reference-summary .value {
+    font-size: 14px;
+    line-height: 1.55;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.reference-summary .field-label,
+.request-applicants .field-label,
+.reference-company-panel .field-label {
+    color: #9a9a9a;
+    font-size: 12px;
+    margin-bottom: 5px;
+    line-height: 1.5;
+}
+
+.insight-field {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.reference-insight {
+    width: 100%;
+    min-height: 118px;
+    border-radius: 14px;
+    padding: 10px 8px;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.request-applicants {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+}
+
+.readonly-row {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, .9fr)
+        minmax(0, 1.15fr)
+        minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px 12px;
+    background: #fff;
+    border: 0;
+    border-bottom: 1px solid #d0d0d0;
+    border-radius: 0;
+    margin: 0;
+}
+
+.readonly-row .value {
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    width: 100%;
+    padding: 4px 8px;
+    border-radius: 0;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+.status.draft {
+    background: #e5be37;
+    color: #574100;
+}
+
+.status.approved,
+.status.local-completed {
+    background: #2ab53a;
+    color: #fff;
+}
+
+#requests .add-applicant-section,
+#requests .company-edit-btn,
+#requests .applicant-edit-actions,
+#requests .complete-btn,
+#requests .applicant-edit-form {
+    display: none !important;
+}
+
+#requests .request-group,
+#submission .request-group {
+    margin-bottom: 26px;
+}
+
+#submission .reference-insight {
+    min-height: 56px;
+}
+
+#submission .request-applicants .applicant-row {
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid #d0d0d0;
+    border-radius: 0;
+    padding: 14px 12px;
+    background: #fff;
+}
+
+#submission .add-applicant-section {
+    border-bottom: 1px solid #d0d0d0;
+    margin: 0;
+    border-radius: 0;
+}
+
+@media (max-width: 1024px) {
+    .reference-summary {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .insight-field {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
+
+    .reference-insight {
+        min-height: 42px;
+        width: auto;
+        min-width: 220px;
+    }
+
+    .readonly-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .main {
+        padding: 18px 10px 36px;
+    }
+
+    .main h1 {
+        font-size: 28px;
+        margin: 20px 0 26px;
+    }
+
+    .reference-company-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 12px;
+        row-gap: 14px;
+        padding: 12px 4px 14px;
+    }
+
+    .reference-company-panel .field:nth-child(-n+3) .value {
+        max-width: none;
+        min-height: 34px;
+        font-size: 12px;
+        padding: 6px 8px;
+    }
+
+    .reference-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 14px 4px;
+    }
+
+    .readonly-row,
+    #submission .request-applicants .applicant-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 12px 4px;
+    }
+
+    .readonly-row .value,
+    #submission .request-applicants .value,
+    .reference-summary .value {
+        font-size: 12px;
+    }
+
+    .reference-company-panel .field-label,
+    .reference-summary .field-label,
+    .readonly-row .field-label {
+        font-size: 11px;
+    }
+
+    .start-button,
+    .reference-insight,
+    .company-edit-btn,
+    .add-applicant-btn,
+    .complete-btn,
+    .applicant-edit-btn,
+    .applicant-delete-btn {
+        min-height: 40px;
+    }
+}
+
