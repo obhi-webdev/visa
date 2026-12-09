@@ -377,143 +377,346 @@ function createApplicantRow(applicant) {
     return row;
 }
 
+
+// SEPARATE MANAGEMENT PAGE V1
+
+const managementPage = document.querySelector("#submission");
+
+const managementList = el("div", "management-list");
+
+managementList.id = "management-list";
+
+managementPage.append(managementList);
+
+form.hidden = true;
+
+const managementTitle = managementPage.querySelector("h1");
+
+if (managementTitle) {
+    managementTitle.textContent = "Manage Applicants";
+}
+
+const requestTitle = document.querySelector("#requests h1");
+
+if (requestTitle) {
+    requestTitle.textContent = "Internal Request List";
+}
+
+const manageNav = document.querySelector(
+    '[data-page="submission"]'
+);
+
+if (manageNav) {
+    manageNav.textContent = "Manage Applicants";
+}
+
+const independentNotice = document.querySelector(".demo-notice");
+
+if (independentNotice) {
+    independentNotice.textContent =
+        "Computer Corner — Independent Visa Management System. Internal records only — not official visa status.";
+}
+
+
+// ======================================
+// READ ONLY APPLICANT ROW
+// ======================================
+
+function createReadOnlyRow(applicant) {
+
+    const row = el("div", "applicant-row readonly-row");
+
+    row.append(
+
+        field(
+            "Local request ID",
+            applicant.submitted
+        ),
+
+        field(
+            "Local visa reference",
+            applicant.visa === "Not submitted"
+                ? "Not submitted"
+                : applicant.visa
+        ),
+
+        field(
+            "First and last name",
+            applicant.name
+        )
+
+    );
+
+    const completed =
+        applicant.status === "Local complete (not submitted)";
+
+    const status = el("div", "field");
+
+    status.append(
+
+        el("span", "field-label", "Internal Status"),
+
+        el(
+            "span",
+            completed
+                ? "status local-completed"
+                : "status draft",
+            completed
+                ? "Internal complete (not submitted)"
+                : "Local draft"
+        )
+
+    );
+
+    row.append(status);
+
+    return row;
+
+}
+
+
+// ======================================
+// REQUEST GROUP COMPONENT
+// ======================================
+
+function createRequestGroup(groupId, records, editable) {
+
+    const group = el(
+        "article",
+        editable
+            ? "request-group management-group"
+            : "request-group readonly-group"
+    );
+
+    const info = companies.find(
+        item => item.groupId === groupId
+    ) || {};
+
+    // Company Information
+
+    const company = el("div", "company-panel");
+
+    company.append(
+
+        field(
+            "Company Name",
+            info.company || "Not configured"
+        ),
+
+        field(
+            "Registration number",
+            info.registration || "Not configured"
+        ),
+
+        field(
+            "TIN",
+            info.tin || "Not configured"
+        )
+
+    );
+
+    let companyEditor = null;
+
+    // Company editing is available only on Management page
+
+    if (editable) {
+
+        companyEditor = createCompanyEditor(
+            groupId,
+            info
+        );
+
+        const actions = el("div", "company-actions");
+
+        actions.append(
+
+            button(
+                "Edit Company Information",
+                "company-edit-btn",
+                () => {
+
+                    companyEditor.hidden =
+                        !companyEditor.hidden;
+
+                    if (!companyEditor.hidden) {
+                        companyEditor.elements.company.focus();
+                    }
+
+                }
+            )
+
+        );
+
+        company.append(actions);
+
+    }
+
+    // Request Summary
+
+    const summary = el(
+        "div",
+        "summary split-summary"
+    );
+
+    summary.append(
+
+        field(
+            "Local request group",
+            groupId
+        ),
+
+        field(
+            "Request basis",
+            "Internal processing"
+        ),
+
+        field(
+            "Total applicants",
+            records.length
+        ),
+
+        field(
+            "Latest entry",
+            records.length && records[0].createdAt
+                ? new Date(
+                    records[0].createdAt
+                ).toLocaleString()
+                : "-"
+        ),
+
+        field(
+            "Managed by",
+            "Administrator"
+        )
+
+    );
+
+    group.append(company);
+
+    if (editable && companyEditor) {
+        group.append(companyEditor);
+    }
+
+    group.append(summary);
+
+    // Add Applicant form only on Management page
+
+    if (editable) {
+
+        group.append(
+            createApplicantForm(groupId)
+        );
+
+    }
+
+    // Applicant List
+
+    const details = el("div", "applicants");
+
+    if (!records.length) {
+
+        details.append(
+
+            el(
+                "div",
+                "empty",
+                "No applicants in this request group."
+            )
+
+        );
+
+    }
+
+    records.forEach(applicant => {
+
+        const row = editable
+
+            ? createApplicantRow(applicant)
+
+            : createReadOnlyRow(applicant);
+
+        details.append(row);
+
+    });
+
+    group.append(details);
+
+    return group;
+
+}
+
+
+// ======================================
+// RENDER BOTH PAGES
+// ======================================
+
 function render() {
 
     list.replaceChildren();
+
+    managementList.replaceChildren();
 
     const groups = new Map();
 
     applicants.forEach(applicant => {
 
-        const id = applicant.requestGroupId || DEFAULT_GROUP;
+        const groupId =
+            applicant.requestGroupId || DEFAULT_GROUP;
 
-        if (!groups.has(id)) {
-            groups.set(id, []);
+        if (!groups.has(groupId)) {
+
+            groups.set(groupId, []);
+
         }
 
-        groups.get(id).push(applicant);
+        groups.get(groupId).push(applicant);
 
     });
 
-    
-companies.forEach(company => {
+    companies.forEach(company => {
 
-    if (!groups.has(company.groupId)) {
-        groups.set(company.groupId, []);
-    }
+        if (!groups.has(company.groupId)) {
 
-});
+            groups.set(company.groupId, []);
 
-if (!groups.size) {
+        }
+
+    });
+
+    if (!groups.size) {
 
         groups.set(DEFAULT_GROUP, []);
+
     }
 
     groups.forEach((records, groupId) => {
 
-        const group = el("article", "request-group");
+        // My Requests: Display only
 
-        const company = el("div", "company-panel");
+        list.append(
 
-        const info = companies.find(
-            item => item.groupId === groupId
-        ) || {};
+            createRequestGroup(
+                groupId,
+                records,
+                false
+            )
 
-        company.append(
-            field("Company Name", info.company || "Not configured"),
-            field("Registration number", info.registration || "Not configured"),
-            field("TIN", info.tin || "Not configured")
         );
 
-        const companyEditor = createCompanyEditor(groupId, info);
+        // Manage Applicants: Full editing controls
 
-        const start = el("div", "field");
+        managementList.append(
 
-        start.append(
-            el("span", "field-label", "Internal Application"),
-            button("Start", "primary", () => {
-                selectedGroup = groupId;
-                showPage("submission");
-                form.elements.applicant.focus();
-            })
+            createRequestGroup(
+                groupId,
+                records,
+                true
+            )
+
         );
-
-        
-company.append(start);
-
-const editCompanyButton = button(
-    "Edit Company Information",
-    "company-edit-btn",
-    () => {
-        companyEditor.hidden = !companyEditor.hidden;
-
-        if (!companyEditor.hidden) {
-            companyEditor.elements.company.focus();
-        }
-    }
-);
-
-const companyActions = el("div", "company-actions");
-
-companyActions.append(editCompanyButton);
-
-company.append(companyActions);
-
-
-        const summary = el("div", "summary");
-
-        summary.append(
-            field("Local request group", groupId),
-            field("Request basis", "Internal processing"),
-            field("Total applicants", records.length),
-            field(
-                "Latest entry",
-                records.length && records[0].createdAt
-                    ? new Date(records[0].createdAt).toLocaleString()
-                    : "-"
-            ),
-            field("Managed by", "Administrator")
-        );
-
-        const details = el("div", "applicants");
-
-        const insight = button(
-            "Insight into the request",
-            "primary insight",
-            () => {
-                details.hidden = !details.hidden;
-                insight.setAttribute(
-                    "aria-expanded",
-                    String(!details.hidden)
-                );
-            }
-        );
-
-        insight.setAttribute("aria-expanded", "true");
-
-        summary.append(insight);
-
-        if (!records.length) {
-            details.append(
-                el("div", "empty", "No applicants in this request group.")
-            );
-        }
-
-        records.forEach(applicant => {
-            details.append(createApplicantRow(applicant));
-        });
-
-        group.append(
-            company,
-            companyEditor,
-            summary,
-            createApplicantForm(groupId),
-            details
-        );
-
-        list.append(group);
 
     });
+
 }
 
 document.querySelectorAll("[data-page]").forEach(btn => {

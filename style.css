@@ -1802,3 +1802,125 @@ body {
 
 }
 
+
+
+/* SEPARATE MANAGEMENT PAGE V1 */
+
+#management-list {
+    width: 100%;
+    min-width: 0;
+}
+
+.management-group {
+    margin-bottom: 30px;
+}
+
+.readonly-group {
+    margin-bottom: 20px;
+}
+
+.split-summary {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.readonly-row {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 0.85fr)
+        minmax(0, 1.15fr)
+        minmax(0, 1fr);
+
+    gap: 15px;
+    padding: 12px;
+    margin: 0;
+    border: none;
+    border-bottom: 1px solid #b8b8b8;
+    border-radius: 0;
+    background: #ffffff;
+}
+
+.readonly-row:hover {
+    background: #ffffff;
+}
+
+.readonly-row .field-label {
+    font-size: 12px;
+    color: #858585;
+    margin-bottom: 4px;
+}
+
+.readonly-row .value {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.readonly-row .status {
+    min-height: 24px;
+    padding: 4px 7px;
+    font-size: 12px;
+    border-radius: 0;
+}
+
+.readonly-row .status.draft {
+    background: #e8c344;
+    color: #493900;
+}
+
+.readonly-row .status.local-completed {
+    background: #23953b;
+    color: #ffffff;
+}
+
+#requests .applicants {
+    gap: 0;
+    margin: 0;
+}
+
+#requests .request-group {
+    margin-bottom: 24px;
+}
+
+#submission .add-applicant-section {
+    margin: 0;
+}
+
+@media (max-width: 1024px) {
+
+    .split-summary {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .split-summary {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .readonly-row {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px 12px;
+        padding: 12px 5px;
+    }
+
+    .readonly-row .field-label {
+        font-size: 11px;
+    }
+
+    .readonly-row .value {
+        font-size: 12px;
+    }
+
+    .readonly-row .status {
+        font-size: 11px;
+    }
+
+}
+
