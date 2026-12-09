@@ -288,7 +288,7 @@ function createApplicantRow(applicant) {
     const row = el("div", "applicant-row");
 
     row.append(
-        field("Application reference ID", String(applicant.submitted ?? "").replace(/^LOCAL-/i, "")),
+        field("Submitted request ID", "Internal ref: " + String(applicant.submitted ?? "").replace(/^LOCAL-/i, "")),
         field("Local visa reference", applicant.visa),
         field("First and last name", applicant.name)
     );
@@ -455,7 +455,7 @@ function createReadOnlyRow(applicant) {
     const row = el("div", "applicant-row readonly-row");
 
     row.append(
-        field("Application reference ID", String(applicant.submitted ?? "").replace(/^LOCAL-/i, "")),
+        field("Submitted request ID", "Internal ref: " + String(applicant.submitted ?? "").replace(/^LOCAL-/i, "")),
         field(
             "Visa request ID",
             applicant.visa === "Not submitted"
