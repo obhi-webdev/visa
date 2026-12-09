@@ -443,7 +443,7 @@ function render(data) {
         const row = element("article", "applicant-row");
 
         row.append(
-            field("Submitted request ID", "Internal ref: " + String(item.submitted ?? "").replace(/^LOCAL-/i, "")),
+            field("Submitted request ID (Internal)", String(item.submitted ?? "").replace(/^LOCAL-/i, "")),
             field("Local visa reference", item.visa || "Not submitted"),
             field("First and last name", item.name)
         );
