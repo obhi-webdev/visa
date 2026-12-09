@@ -415,7 +415,7 @@ function render(data) {
 
     document.querySelector("#summary").replaceChildren(
 
-        field("Local request group", data.groupId),
+        field("Internal group ID", String(data.groupId ?? "").replace(/^LOCAL-/i, "")),
 
         field("Request basis", "Internal processing"),
 
@@ -443,7 +443,7 @@ function render(data) {
         const row = element("article", "applicant-row");
 
         row.append(
-            field("Local request ID", item.submitted),
+            field("Internal request ID", String(item.submitted ?? "").replace(/^LOCAL-/i, "")),
             field("Local visa reference", item.visa || "Not submitted"),
             field("First and last name", item.name)
         );
