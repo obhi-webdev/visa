@@ -8,3 +8,4 @@ node_modules/
 visa-local-export*.json
 visa-private-backups/
 *.log
+.vercel/

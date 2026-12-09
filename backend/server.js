@@ -1,5 +1,22 @@
 
-require("dotenv").config();
+
+// VERCEL COMPATIBILITY V1
+
+if (process.env.VERCEL !== "1") {
+    require("dotenv").config({
+        path: require("node:path").join(__dirname, ".env")
+    });
+}
+
+if (
+    process.env.VERCEL === "1" &&
+    !process.env.APP_ORIGIN &&
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+) {
+    process.env.APP_ORIGIN =
+        "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL;
+}
+
 
 const express = require("express");
 const mongoose = require("mongoose");
@@ -16,7 +33,13 @@ if (!process.env.MONGODB_URI || !process.env.SESSION_SECRET) {
     throw new Error("Missing environment configuration");
 }
 
+
 app.disable("x-powered-by");
+
+if (process.env.VERCEL === "1") {
+    app.set("trust proxy", 1);
+}
+
 
 // SECURITY HARDENING V1
 
@@ -348,12 +371,23 @@ async function start() {
     // FRONTEND INTEGRATION V1
 
     const path = require("node:path");
-    const frontend = path.resolve(__dirname, "..");
+    
+const frontend = path.resolve(__dirname, "..");
+const fs = require("node:fs");
+
+const frontendFiles = {
+    "index.html": fs.readFileSync(path.join(__dirname, "..", "index.html")),
+    "style.css": fs.readFileSync(path.join(__dirname, "..", "style.css")),
+    "script.js": fs.readFileSync(path.join(__dirname, "..", "script.js")),
+    "login.js": fs.readFileSync(path.join(__dirname, "..", "login.js")),
+    "login.css": fs.readFileSync(path.join(__dirname, "..", "login.css"))
+};
+
 
     function sendFrontend(filename) {
         return (req, res) => {
             res.setHeader("Cache-Control", "no-store");
-            res.sendFile(path.join(frontend, filename));
+            res.type(filename).send(frontendFiles[filename]);
         };
     }
 
@@ -555,6 +589,7 @@ async function start() {
     });
 
     // PRODUCTION BIND CONFIG
+    if (require.main === module) {
     app.listen(
         PORT,
         process.env.NODE_ENV === "production"
@@ -563,9 +598,18 @@ async function start() {
         console.log("Backend running:");
         console.log(`http://127.0.0.1:${PORT}`);
     });
+    }
 }
 
-start().catch(error => {
-    console.error("Server startup failed:", error.name);
-    process.exit(1);
+
+const ready = start();
+
+ready.catch(error => {
+    console.error("Backend initialization failed:", error.name);
+
+    if (require.main === module) {
+        process.exit(1);
+    }
 });
+
+module.exports = { app, ready };
