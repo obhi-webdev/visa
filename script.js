@@ -417,7 +417,7 @@ if (independentNotice) {
 function formatStatus(applicant) {
     if (applicant.status === "Local complete (not submitted)") {
         return {
-            text: "Request approved",
+            text: "Internal complete (not submitted)",
             className: "status approved"
         };
     }
@@ -486,10 +486,10 @@ function createReferenceSummary(groupId, records, info, editable, details) {
     const submittedBy = info.company || "Not configured";
 
     summary.append(
-        field("Submitted ID", firstRecord.submitted || groupId),
+        field("Submitted ID", groupId),
         field(
             "Closer request basis",
-            "Employment on the grounds of an employment contract or another contract exercising workplace rights"
+            "Internal processing"
         ),
         field("Total number of individual request", totalCount),
         field("Date and time", formatDateTime(firstRecord.createdAt)),
